@@ -1,0 +1,19 @@
+:root{--bg:#0b0b11;--panel:#111220;--text:#e8e9f0;--muted:#9aa0b6;--accent:#ff2eb6;--accent-2:#f0127a}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji"}
+button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+button.secondary{background:#1b1d2e}
+input,textarea{background:#0f1020;border:1px solid #26283f;color:var(--text);border-radius:10px;padding:10px}
+.container{display:flex;flex-direction:column;height:100%}
+.header{padding:10px 14px;border-bottom:1px solid #1d2035}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;align-items:center}
+.bubble{max-width:70%;padding:12px 14px;border-radius:16px}
+.bubble.user{align-self:flex-end;background:#1f2238}
+.bubble.assistant{align-self:flex-start;background:#171a2d;border:1px solid #262a47}
+.inputRow{padding:12px;border-top:1px solid #1d2035;display:flex;gap:8px}
+.micButton{position:relative}
+.vu{position:absolute;left:0;right:0;bottom:-6px;height:4px;background:#2a2d44;border-radius:3px;overflow:hidden}
+.vu>.bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
+.streaming{border-image:linear-gradient(90deg,var(--accent),transparent) 1;border-bottom:2px solid var(--accent)}
