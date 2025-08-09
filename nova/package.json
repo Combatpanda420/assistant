@@ -1,0 +1,58 @@
+{
+  "name": "nova",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,magenta \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build:renderer": "vite build",
+    "build:electron": "ts-node-esm ./scripts/build-electron.ts",
+    "build": "vite build && electron-builder",
+    "start": "electron .",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.5.4",
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0",
+    "@vitejs/plugin-react": "4.3.1",
+    "concurrently": "9.0.1",
+    "electron": "31.3.1",
+    "electron-builder": "24.13.3",
+    "typescript": "5.5.4",
+    "vite": "5.4.1",
+    "wait-on": "8.0.2"
+  },
+  "build": {
+    "appId": "com.localnova.app",
+    "productName": "Nova",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "voice_server.py",
+      "build/**",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility",
+      "artifactName": "Nova-${version}-${arch}.${ext}",
+      "deb": {
+        "depends": ["python3", "ffmpeg"],
+        "scripts": {
+          "postinst": "build/postinst.sh",
+          "prerm": "build/prerm.sh"
+        }
+      }
+    },
+    "extraResources": [
+      { "from": "voice_server.py", "to": "voice_server.py" },
+      { "from": "build/nova-voice.service", "to": "nova-voice.service" }
+    ]
+  }
+}
